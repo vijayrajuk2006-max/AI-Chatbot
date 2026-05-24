@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot UI</title>
+
+<style>
+:root{
+  --primary:#10a37f;
+  --dark:#0f172a;
+  --card:#1e293b;
+  --light:#f8fafc;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:var(--dark);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+}
+
+.container{
+  width:100%;
+  max-width:700px;
+  height:90vh;
+  background:var(--card);
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.header{
+  padding:18px;
+  background:#111827;
+  font-size:20px;
+  font-weight:bold;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* Chat Area */
+.chat-box{
+  flex:1;
+  padding:20px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.message{
+  max-width:75%;
+  padding:12px 15px;
+  border-radius:12px;
+  line-height:1.5;
+}
+
+.user{
+  align-self:flex-end;
+  background:var(--primary);
+}
+
+.bot{
+  align-self:flex-start;
+  background:#334155;
+}
+
+/* Typing */
+.typing{
+  width:70px;
+  display:flex;
+  justify-content:space-between;
+  padding:12px;
+}
+
+.typing span{
+  width:10px;
+  height:10px;
+  background:white;
+  border-radius:50%;
+  animation:bounce 1s infinite;
+}
+
+.typing span:nth-child(2){
+  animation-delay:0.2s;
+}
+
+.typing span:nth-child(3){
+  animation-delay:0.4s;
+}
+
+@keyframes bounce{
+  0%,80%,100%{
+    transform:translateY(0);
+    opacity:0.5;
+  }
+  40%{
+    transform:translateY(-8px);
+    opacity:1;
+  }
+}
+
+/* Input */
+.input-area{
+  display:flex;
+  padding:15px;
+  background:#111827;
+  gap:10px;
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  outline:none;
+  font-size:15px;
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:8px;
+  background:var(--primary);
+  color:white;
+  cursor:pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .container{
+    height:100vh;
+    border-radius:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+🤖 AI Assistant
+</div>
+
+<div class="chat-box" id="chatBox">
+
+<div class="message bot">
+Hello Vijay 👋<br>
+How can I help you today?
+</div>
+
+</div>
+
+<div class="input-area">
+
+<input type="text" id="userInput" placeholder="Type your message...">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+const chatBox = document.getElementById("chatBox");
+const input = document.getElementById("userInput");
+
+function sendMessage(){
+
+const text = input.value.trim();
+
+if(!text) return;
+
+/* User Message */
+const userMsg = document.createElement("div");
+userMsg.className = "message user";
+userMsg.innerText = text;
+
+chatBox.appendChild(userMsg);
+
+input.value="";
+scrollBottom();
+
+/* Typing Animation */
+const typing = document.createElement("div");
+typing.className = "message bot typing";
+typing.id = "typing";
+
+typing.innerHTML = `
+<span></span>
+<span></span>
+<span></span>
+`;
+
+chatBox.appendChild(typing);
+
+scrollBottom();
+
+/* Fake AI Response */
+setTimeout(()=>{
+
+typing.remove();
+
+const botMsg = document.createElement("div");
+botMsg.className = "message bot";
+
+botMsg.innerText =
+generateResponse(text);
+
+chatBox.appendChild(botMsg);
+
+scrollBottom();
+
+},1500);
+
+}
+
+/* Simple Fake Responses */
+function generateResponse(text){
+
+text = text.toLowerCase();
+
+if(text.includes("hello")){
+return "Hello 👋 How are you?";
+}
+
+if(text.includes("html")){
+return "HTML is used to structure webpages.";
+}
+
+if(text.includes("css")){
+return "CSS is used for styling webpages.";
+}
+
+if(text.includes("javascript")){
+return "JavaScript makes websites interactive.";
+}
+
+return "I'm still learning 🚀";
+
+}
+
+function scrollBottom(){
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
